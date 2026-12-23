@@ -1,0 +1,40 @@
+APPFACTYGESTIÓN PJLR - INSTALADOR
+=====================================
+
+Instalar_appFactyGestion_PJLR.exe
+  Ejecutable de instalación para Windows. No copia el programa HTML: los accesos
+  directos abren la aplicación publicada en
+
+      https://appfactygestion-pjlr.netlify.app
+
+  en una ventana propia de Microsoft Edge o Google Chrome (modo aplicación, sin
+  barra de direcciones), por lo que siempre se usa la última versión publicada.
+
+Qué hace al ejecutarlo
+  - Crea la carpeta del programa (por defecto C:\appFactyGestión) y sus
+    subcarpetas: datos, backups y facturas.
+    Si ya existen, no modifica ni borra nada.
+  - Copia el icono appFactyGestion.ico.
+  - Crea los accesos directos «appFactyGestión PJLR» en el Escritorio, en el menú
+    Inicio (junto con «Carpeta de datos» y «Desinstalar») y en la propia carpeta.
+  - Registra la aplicación en Configuración de Windows > Aplicaciones instaladas,
+    desde donde se puede desinstalar.
+  - No necesita permisos de administrador.
+
+Primer uso
+  La versión web guarda sus datos aparte de la que se abre como archivo, así
+  que la primera vez pulsa «Conectar la carpeta C:\appFactyGestión y cargar sus
+  datos», elige C:\appFactyGestión y concede permiso de edición. Se cargan los
+  titulares, facturas y adjuntos de la subcarpeta «datos» y, desde entonces, se
+  sincroniza sola. Entra con tu usuario y contraseña de siempre.
+
+Desinstalar
+  Quita los accesos directos y el registro. NUNCA borra los datos ni las copias
+  de seguridad (las carpetas solo se eliminan si están vacías).
+
+Aviso de Windows
+  Al no estar firmado digitalmente, Windows SmartScreen puede mostrar
+  «Windows protegió su PC». Pulsar «Más información» > «Ejecutar de todas formas».
+
+Instalador.nsi
+  Código fuente del instalador (NSIS 3). Para recompilarlo: makensis Instalador.nsi

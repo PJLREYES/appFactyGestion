@@ -1,0 +1,6 @@
+datos/
+backups/
+facturas/
+*.zip
+node_modules/
+__pycache__/

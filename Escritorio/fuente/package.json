@@ -1,0 +1,80 @@
+{
+  "name": "appfactygestion-escritorio",
+  "productName": "appFactyGestión",
+  "version": "1.0.0",
+  "description": "appFactyGestión - facturacion y gestion fiscal multititular en ventana de escritorio",
+  "main": "main.js",
+  "author": "PJLR",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "43.7.7",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "es.pjlr.appfactygestion",
+    "productName": "appFactyGestión",
+    "copyright": "PJLR",
+    "directories": {
+      "output": "salida",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "icono.ico",
+      "package.json"
+    ],
+    "asar": true,
+    "electronLanguages": [
+      "es",
+      "en-US"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icono.ico",
+      "executableName": "appFactyGestion",
+      "legalTrademarks": "PJLR"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "appFactyGestión",
+      "uninstallDisplayName": "appFactyGestión (escritorio)",
+      "artifactName": "appFactyGestion-Instalador-${version}.exe",
+      "installerIcon": "build/icono.ico",
+      "uninstallerIcon": "build/icono.ico",
+      "installerHeaderIcon": "build/icono.ico",
+      "include": "build/instalador.nsh",
+      "language": "3082",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "installerLanguages": [
+        "es_ES"
+      ],
+      "multiLanguageInstaller": true
+    },
+    "publish": []
+  }
+}
